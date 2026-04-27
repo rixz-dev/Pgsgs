@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMPROMISSED BY rxz</title>
+
+    <!-- Google Fonts: Elegan, Bold, Mudah Dibaca -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Lora:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #050505;
+            --blood: #c40b1e;
+            --blood-glow: #ff1a2e;
+            --white: #f0ece4;
+            --white-dim: rgba(240, 236, 228, 0.65);
+            --border-glow: rgba(196, 11, 30, 0.4);
+            --font-display: 'Playfair Display', 'Times New Roman', serif;
+            --font-body: 'Lora', 'Georgia', serif;
+            --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+            --radius: 2px;
+            --transition: 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: var(--bg);
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: radial-gradient(ellipse at 50% 30%, #120101 0%, #050505 70%);
+            background-attachment: fixed;
+            font-family: var(--font-body);
+            color: var(--white);
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ---------- NOISE OVERLAY ---------- */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 200px 200px;
+        }
+
+        /* ---------- SCANLINE ---------- */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.04;
+            background: repeating-linear-gradient(0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 0, 0, 0.25) 2px,
+                    rgba(0, 0, 0, 0.25) 4px);
+        }
+
+        /* ---------- MAIN CARD ---------- */
+        .card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 600px;
+            background: rgba(8, 8, 8, 0.75);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(196, 11, 30, 0.25);
+            border-radius: var(--radius);
+            padding: 3.5rem 2.5rem 2.8rem;
+            box-shadow:
+                0 0 80px rgba(196, 11, 30, 0.08),
+                0 0 2px rgba(196, 11, 30, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.02);
+            animation: cardEntrance 1.1s var(--transition) both;
+        }
+
+        @keyframes cardEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(24px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ---------- TITLE: COMPROMISSED BY ---------- */
+        .title {
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: clamp(2.2rem, 7vw, 3.6rem);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 0.15rem;
+            text-shadow: 0 0 40px rgba(196, 11, 30, 0.5);
+            animation: titleReveal 0.9s 0.15s var(--transition) both;
+        }
+
+        @keyframes titleReveal {
+            0% {
+                opacity: 0;
+                letter-spacing: 0.15em;
+                filter: blur(6px);
+            }
+            100% {
+                opacity: 1;
+                letter-spacing: 0.04em;
+                filter: blur(0);
+            }
+        }
+
+        /* ---------- SUBTITLE: rxz ---------- */
+        .subtitle {
+            font-family: var(--font-mono);
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--blood);
+            margin-bottom: 2.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: subtitleIn 0.7s 0.35s var(--transition) both;
+        }
+
+        .subtitle::before {
+            content: "";
+            display: inline-block;
+            width: 22px;
+            height: 1px;
+            background: var(--blood);
+            box-shadow: 0 0 6px var(--blood-glow);
+        }
+
+        @keyframes subtitleIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ---------- OUTLINE BOX (QUOTE) ---------- */
+        .outline-box {
+            border: 1.5px solid var(--blood);
+            border-radius: var(--radius);
+            padding: 2.2rem 2rem;
+            margin-bottom: 2.8rem;
+            position: relative;
+            background: rgba(196, 11, 30, 0.03);
+            box-shadow:
+                0 0 30px rgba(196, 11, 30, 0.12),
+                inset 0 0 30px rgba(196, 11, 30, 0.04);
+            animation: boxGlow 3s ease-in-out infinite alternate,
+                boxEntrance 0.9s 0.5s var(--transition) both;
+        }
+
+        @keyframes boxGlow {
+            0% {
+                box-shadow: 0 0 30px rgba(196, 11, 30, 0.08), inset 0 0 30px rgba(196, 11, 30, 0.02);
+            }
+            100% {
+                box-shadow: 0 0 50px rgba(196, 11, 30, 0.2), inset 0 0 40px rgba(196, 11, 30, 0.06);
+            }
+        }
+
+        @keyframes boxEntrance {
+            0% {
+                opacity: 0;
+                transform: scale(0.96);
+                border-color: transparent;
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                border-color: var(--blood);
+            }
+        }
+
+        /* Corner accent — blood drop suggestion */
+        .outline-box::before {
+            content: "";
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            width: 14px;
+            height: 14px;
+            border-top: 2px solid var(--blood-glow);
+            border-left: 2px solid var(--blood-glow);
+            border-radius: 1px;
+            opacity: 0.8;
+        }
+
+        .outline-box::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            right: -4px;
+            width: 14px;
+            height: 14px;
+            border-bottom: 2px solid var(--blood-glow);
+            border-right: 2px solid var(--blood-glow);
+            border-radius: 1px;
+            opacity: 0.8;
+        }
+
+        .quote-id {
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 1.25rem;
+            line-height: 1.75;
+            color: var(--white);
+            font-style: italic;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.015em;
+        }
+
+        .quote-en {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--white-dim);
+            font-style: italic;
+            letter-spacing: 0.01em;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(196, 11, 30, 0.25);
+        }
+
+        /* ---------- PLAY BUTTON ---------- */
+        .play-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: fadeUp 0.7s 0.7s var(--transition) both;
+        }
+
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .play-button {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1.5px solid var(--blood);
+            background: rgba(196, 11, 30, 0.08);
+            color: var(--blood-glow);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+            position: relative;
+            flex-shrink: 0;
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+        }
+
+        .play-button:hover {
+            background: rgba(196, 11, 30, 0.18);
+            border-color: var(--blood-glow);
+            box-shadow: 0 0 28px rgba(196, 11, 30, 0.45);
+            transform: scale(1.05);
+        }
+
+        .play-button:active {
+            transform: scale(0.94);
+            transition: 0.1s;
+        }
+
+        .play-button.playing {
+            background: rgba(196, 11, 30, 0.22);
+            border-color: var(--blood-glow);
+            box-shadow: 0 0 35px rgba(255, 26, 46, 0.55);
+            animation: pulsePlaying 1.8s ease-in-out infinite;
+        }
+
+        @keyframes pulsePlaying {
+            0%,
+            100% {
+                box-shadow: 0 0 28px rgba(255, 26, 46, 0.35);
+            }
+            50% {
+                box-shadow: 0 0 50px rgba(255, 26, 46, 0.7);
+            }
+        }
+
+        /* SVG icons inside button */
+        .play-button svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+
+        .play-button .icon-pause {
+            display: none;
+        }
+        .play-button.playing .icon-play {
+            display: none;
+        }
+        .play-button.playing .icon-pause {
+            display: block;
+        }
+
+        /* Label next to play button */
+        .play-label {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: var(--white-dim);
+            transition: color var(--transition);
+        }
+
+        .play-button.playing+.play-label {
+            color: var(--blood-glow);
+            text-shadow: 0 0 12px rgba(255, 26, 46, 0.5);
+        }
+
+        /* Loading / error states */
+        .play-status {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.05em;
+            color: var(--blood);
+            opacity: 0;
+            transition: opacity 0.3s;
+            margin-left: 0.3rem;
+        }
+        .play-status.visible {
+            opacity: 1;
+        }
+
+        /* ---------- WARNING ---------- */
+        .warning {
+            margin-top: 2.4rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(196, 11, 30, 0.3);
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--blood);
+            opacity: 0.75;
+            animation: fadeUp 0.7s 0.9s var(--transition) both;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .warning::before {
+            content: "⚠";
+            font-size: 0.8rem;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 480px) {
+            .card {
+                padding: 2.2rem 1.4rem 2rem;
+            }
+
+            .outline-box {
+                padding: 1.6rem 1.2rem;
+            }
+
+            .quote-id {
+                font-size: 1.1rem;
+            }
+
+            .quote-en {
+                font-size: 0.9rem;
+            }
+
+            .play-button {
+                width: 44px;
+                height: 44px;
+            }
+
+            .play-button svg {
+                width: 19px;
+                height: 19px;
+            }
+
+            .title {
+                font-size: clamp(1.7rem, 8vw, 2.6rem);
+            }
+        }
+
+        /* ---------- ACCESSIBILITY: FOCUS ---------- */
+        .play-button:focus-visible {
+            outline: 2px solid var(--blood-glow);
+            outline-offset: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="card" role="main" aria-labelledby="main-title">
+        <!-- TITLE -->
+        <h1 class="title" id="main-title">COMPROMISSED BY</h1>
+
+        <!-- SUBTITLE -->
+        <p class="subtitle">rxz</p>
+
+        <!-- OUTLINE BOX — Sad Quote -->
+        <div class="outline-box" aria-label="Kutipan sedih">
+            <p class="quote-id">
+                “Cinta tidak pernah mengajarkan jera, karena ia tahu manusia lebih takut pada hampa daripada terluka.”
+            </p>
+            <p class="quote-en">
+                “Love never teaches us to learn our lesson, because it knows humans fear emptiness more than being hurt.”
+            </p>
+        </div>
+
+        <!-- PLAY BUTTON + LABEL -->
+        <div class="play-section">
+            <button
+            class="play-button"
+            id="playButton"
+            aria-label="Putar musik"
+            title="Putar / Jeda Musik"
+            type="button"
+            >
+            <!-- Ikon Play -->
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5.14v14l11-7-11-7z"/>
+            </svg>
+            <!-- Ikon Pause -->
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+            </svg>
+        </button>
+        <span class="play-label" id="playLabel">Putar Lagu</span>
+        <span class="play-status" id="playStatus" aria-live="polite"></span>
+    </div>
+
+    <!-- WARNING -->
+    <p class="warning">
+        harap perbaiki kerentanan
+    </p>
+</main>
+
+<!-- AUDIO ELEMENT (hidden, managed via JS) -->
+<audio
+id="audioPlayer"
+preload="metadata"
+crossorigin="anonymous"
+></audio>
+
+<script>
+    (function() {
+        'use strict';
+
+        // ─────────────────────────────────────
+        // KONFIGURASI — URL Musik (Placeholder)
+        // ─────────────────────────────────────
+        // URL musik yang sudah ditentukan — tidak menerima input dari pengguna.
+        var MUSIC_URL = 'https://mp3tourl.com/audio/1777266312293-2787a107-7175-416c-842b-31b9eca46b10.mp3';
+
+        // ─────────────────────────────────────
+        // ELEMEN DOM
+        // ─────────────────────────────────────
+        var audio = document.getElementById('audioPlayer');
+        var playButton = document.getElementById('playButton');
+        var playLabel = document.getElementById('playLabel');
+        var playStatus = document.getElementById('playStatus');
+
+        // ─────────────────────────────────────
+        // VALIDASI ELEMEN (early exit jika hilang)
+        // ─────────────────────────────────────
+        if (!audio || !playButton || !playLabel || !playStatus) {
+            console.error('Elemen penting tidak ditemukan di DOM. Pastikan struktur HTML sesuai.');
+            return;
+        }
+
+        // ─────────────────────────────────────
+        // STATE
+        // ─────────────────────────────────────
+        var isPlaying = false;
+        var isLoading = false;
+        var audioLoaded = false;
+
+        // ─────────────────────────────────────
+        // FUNGSI BANTU — Update UI
+        // ─────────────────────────────────────
+        function setUIState(state) {
+            playButton.classList.remove('playing');
+            playStatus.classList.remove('visible');
+            playStatus.textContent = '';
+
+            switch (state) {
+                case 'loading':
+                    isLoading = true;
+                    playStatus.textContent = 'Memuat...';
+                    playStatus.classList.add('visible');
+                    playLabel.textContent = 'Memuat';
+                    break;
+                case 'playing':
+                    isPlaying = true;
+                    isLoading = false;
+                    playButton.classList.add('playing');
+                    playLabel.textContent = 'Memutar';
+                    playStatus.textContent = '';
+                    playStatus.classList.remove('visible');
+                    break;
+                case 'paused':
+                    isPlaying = false;
+                    isLoading = false;
+                    playButton.classList.remove('playing');
+                    playLabel.textContent = 'Putar Lagu';
+                    playStatus.textContent = '';
+                    playStatus.classList.remove('visible');
+                    break;
+                case 'error':
+                    isPlaying = false;
+                    isLoading = false;
+                    playButton.classList.remove('playing');
+                    playLabel.textContent = 'Putar Lagu';
+                    playStatus.textContent = 'Gagal memuat audio';
+                    playStatus.classList.add('visible');
+                    break;
+                case 'no_url':
+                    isPlaying = false;
+                    isLoading = false;
+                    playButton.classList.remove('playing');
+                    playLabel.textContent = 'Putar Lagu';
+                    playStatus.textContent = 'URL audio belum diatur';
+                    playStatus.classList.add('visible');
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        // ─────────────────────────────────────
+        // FUNGSI — Set Sumber Audio (sekali)
+        // ─────────────────────────────────────
+        function initializeAudio() {
+            if (audioLoaded) return;
+
+            if (!MUSIC_URL || typeof MUSIC_URL !== 'string' || MUSIC_URL.trim() === '') {
+                setUIState('no_url');
+                console.warn('MUSIC_URL kosong. Silakan isi placeholder URL di dalam kode.');
+                return;
+            }
+
+            var url = MUSIC_URL.trim();
+            if (!/^https?:\/\/.+/.test(url)) {
+                setUIState('error');
+                console.error('URL audio tidak valid. Harus diawali http:// atau https://');
+                return;
+            }
+
+            audio.src = url;
+            audioLoaded = true;
+        }
+
+        // ─────────────────────────────────────
+        // FUNGSI — Toggle Play / Pause
+        // ─────────────────────────────────────
+        function togglePlay() {
+            if (!audioLoaded) {
+                initializeAudio();
+                if (!audioLoaded) return;
+            }
+
+            if (isLoading) return;
+
+            if (isPlaying) {
+                audio.pause();
+                setUIState('paused');
+            } else {
+                setUIState('loading');
+                var playPromise = audio.play();
+
+                if (playPromise !== undefined) {
+                    playPromise
+                        .then(function() {
+                            setUIState('playing');
+                        })
+                        .catch(function(err) {
+                            console.error('Gagal memutar audio:', err);
+                            setUIState('error');
+                        });
+                }
+            }
+        }
+
+        // ─────────────────────────────────────
+        // EVENT LISTENER — Tombol Play
+        // ─────────────────────────────────────
+        playButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            togglePlay();
+        });
+
+        // ─────────────────────────────────────
+        // EVENT LISTENER — Audio Events
+        // ─────────────────────────────────────
+        audio.addEventListener('playing', function() {
+            setUIState('playing');
+        });
+
+        audio.addEventListener('pause', function() {
+            if (!isLoading) {
+                setUIState('paused');
+            }
+        });
+
+        audio.addEventListener('ended', function() {
+            setUIState('paused');
+        });
+
+        audio.addEventListener('error', function() {
+            console.error('Audio gagal dimuat. Periksa URL:', MUSIC_URL);
+            audioLoaded = false;
+            setUIState('error');
+        });
+
+        audio.addEventListener('loadeddata', function() {
+            isLoading = false;
+        });
+
+        // ─────────────────────────────────────
+        // EVENT LISTENER — Keyboard (Aksesibilitas)
+        // ─────────────────────────────────────
+        playButton.addEventListener('keydown', function(e) {
+            if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                togglePlay();
+            }
+        });
+
+        // ─────────────────────────────────────
+        // INISIALISASI AWAL
+        // ─────────────────────────────────────
+        setUIState('paused');
+
+        console.log('%c COMPROMISSED BY rxz %c v1.0 ',
+            'background:#c40b1e;color:#fff;padding:4px 8px;font-weight:bold;',
+            'background:#050505;color:#f0ece4;padding:4px 8px;');
+        console.log('%c Audio URL: %c' + MUSIC_URL,
+            'color:#f0ece4;', 'color:#c40b1e;');
+        console.log('%c ⚠ URL sudah di-hardcode, aman dari injeksi.',
+            'color:#ff1a2e;font-style:italic;');
+
+    })();
+</script>
+</body>
+</html>
